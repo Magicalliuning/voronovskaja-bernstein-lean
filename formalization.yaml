@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Classical Voronovskaja Asymptotic Formula for Bernstein Operators"
+  description: >-
+    Unconditional pure-Mathlib Lean 4 formalization of the classical Voronovskaja
+    theorem (VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators):
+    for every C^2 function f on [0, 1] and x in [0, 1],
+    n * (B_n f x - f x) -> (1/2) * x * (1 - x) * f''(x) as n -> infty.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.CA", "math.FA"]
+  msc2020: ["41A36", "41A10"]
+
+sources:
+  - title: "Determination de la forme asymptotique d'approximation des fonctions par les polynomes de M. Bernstein"
+    authors:
+      - "E. V. Voronovskaja"
+    type: "article"
+    location: "Dokl. Akad. Nauk SSSR (1932), 79-85"
+    relationship: "formalizes"
+    note: "Proves the asymptotic formula via exact Bernstein central moments (up to order 4) and Lagrange Taylor expansion."
+  - title: "Formal Conjectures: Paper/VoronovskajaTypeFormula.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/VoronovskajaTypeFormula.lean"
+    type: "formalization"
+    location: "FormalConjectures/Paper/VoronovskajaTypeFormula.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the full unconditional statement of
+    VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators for every
+    f with ContDiffOn Real 2 f I and every x in [0, 1] (endpoints and interior)
+    using only Mathlib and standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "Lean 4.35.0, Mathlib, lake comparator with NanoDa and con-ron"
+      cost:
+        wall_time: "under 30 minutes"
+        spend_usd: "not tracked"
+      notes: "Self-contained proof via Bernstein factorial/central moments (orders 0, 1, 2, 4) and Lagrange remainder."
+
+verification:
+  lean_version: "4.35.0"
+  toolchain: "leanprover/lean4:v4.35.0"
+  mathlib_rev: "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  build_command: "lake build"
+  comparator_config: "comparator.json"
+  external_kernels:
+    - "nanoda_bin"
+    - "con-ron"
+
+targets:
+  - name: "VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators"
+    source_file: "FormalConjectures/Paper/VoronovskajaTypeFormula.lean"
+    challenge_file: "Challenge.lean"
+    solution_file: "Solution.lean"
+    status: "proved"
